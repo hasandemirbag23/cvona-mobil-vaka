@@ -1,16 +1,22 @@
-export const lightColors = {
-  background: '#F4F6F3',
-  surface: '#FFFFFF',
-  border: '#DDE3DC',
-  text: '#18211C',
-  textMuted: '#5A675F',
-  primary: '#0B6B4F',
-  onPrimary: '#FFFFFF',
-  primarySoft: '#DFF0E8',
-  favorite: '#C4372F',
-  warning: '#7A4B00',
-  warningSoft: '#FCEFD6',
-  skeleton: '#E4E9E3',
+export const colors = {
+  background: '#0F1A30',
+  surface: '#1C2B4A',
+  surfaceRaised: '#2A3C63',
+  text: '#F1F4FB',
+  textMuted: '#AEBBD6',
+  accent: '#FFC46B',
+  onAccent: '#1D1608',
+  favorite: '#FF7A7A',
+  input: '#F1F4FB',
+  onInput: '#0F1A30',
+  onInputMuted: '#47536D',
 };
 
-export type Colors = typeof lightColors;
+export const sceneColors = {
+  sky: { top: '#182746', bottom: '#48598A' },
+  distant: '#2C3F6B',
+  silhouette: colors.background,
+  light: colors.accent,
+};
+
+export const companyColors = ['#E07A5F', '#5FA8D3', '#81B29A', '#C98BB9', '#E9B44C', '#8FA3E0'];

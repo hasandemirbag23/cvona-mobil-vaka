@@ -1,10 +1,18 @@
 import { useState } from 'react';
-import { FlatList, RefreshControl, StyleSheet, Text, type ListRenderItem } from 'react-native';
+import {
+  FlatList,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  type ListRenderItem,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
 
-import type { JobFilters, JobSummary } from '@/api/types';
-import { useJobs } from '@/hooks/useJobs';
-import { fontSize, spacing } from '@/theme/layout';
-import { useColors } from '@/theme/useColors';
+import type { JobSummary } from '@/api/types';
+import type { useJobs } from '@/hooks/useJobs';
+import { colors } from '@/theme/colors';
+import { fonts, fontSize, spacing } from '@/theme/layout';
 
 import { ErrorView } from './ErrorView';
 import { JobCard } from './JobCard';
@@ -15,11 +23,12 @@ import { StatusView } from './StatusView';
 const renderJob: ListRenderItem<JobSummary> = ({ item }) => <JobCard job={item} />;
 const getJobKey = (job: JobSummary) => String(job.id);
 
-type Props = { filters: JobFilters };
+type Props = {
+  query: ReturnType<typeof useJobs>;
+  onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+};
 
-export function JobList({ filters }: Props) {
-  const colors = useColors();
-  const query = useJobs(filters);
+export function JobList({ query, onScroll }: Props) {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   async function handleRefresh() {
@@ -46,21 +55,23 @@ export function JobList({ filters }: Props) {
       contentContainerStyle={styles.list}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
+      onScroll={onScroll}
+      scrollEventThrottle={32}
       onEndReached={loadNextPage}
       onEndReachedThreshold={1}
       refreshControl={
         <RefreshControl
           refreshing={isRefreshing}
           onRefresh={handleRefresh}
-          colors={[colors.primary]}
-          tintColor={colors.primary}
+          colors={[colors.accent]}
+          progressBackgroundColor={colors.surface}
+          tintColor={colors.accent}
         />
       }
       ListHeaderComponent={
-        <Text style={[styles.info, { color: colors.textMuted }]}>
-          {query.isRefetchError && 'Liste yenilenemedi. '}
-          {query.totalCount} ilan bulundu
-        </Text>
+        query.isRefetchError ? (
+          <Text style={styles.refreshError}>Liste yenilenemedi. Tekrar denemek için aşağı çek.</Text>
+        ) : undefined
       }
       ListEmptyComponent={
         <StatusView
@@ -81,6 +92,6 @@ export function JobList({ filters }: Props) {
 }
 
 const styles = StyleSheet.create({
-  list: { flexGrow: 1, padding: spacing.lg, gap: spacing.md },
-  info: { fontSize: fontSize.small },
+  list: { flexGrow: 1, paddingHorizontal: spacing.lg, paddingBottom: spacing.xl, gap: spacing.md },
+  refreshError: { fontFamily: fonts.regular, fontSize: fontSize.small, color: colors.textMuted },
 });
