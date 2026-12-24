@@ -51,7 +51,9 @@ export default function JobsScreen() {
     <View style={styles.screen}>
       <View style={styles.top}>
         <JobsHeader
+          cities={cities}
           city={city}
+          onSelectCity={selectCity}
           countLabel={isWaitingForTyping ? undefined : query.countLabel}
           isCollapsed={isHeaderCollapsed}
         />

@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/theme/colors';
 import { fonts, fontSize, spacing } from '@/theme/layout';
 
-import { CityScene } from './CityScene';
+import { CityPager } from './CityPager';
 import { landmarks } from './landmarks';
 
 const EXPANDED_HEIGHT = 196;
@@ -13,9 +13,15 @@ const COLLAPSED_HEIGHT = 52;
 /** Başlık küçülünce listeye kalan ek alan. */
 export const HEADER_COLLAPSE_DISTANCE = EXPANDED_HEIGHT - COLLAPSED_HEIGHT;
 
-type Props = { city: string | null; countLabel?: string; isCollapsed: boolean };
+type Props = {
+  cities: string[];
+  city: string | null;
+  onSelectCity: (city: string | null) => void;
+  countLabel?: string;
+  isCollapsed: boolean;
+};
 
-export function JobsHeader({ city, countLabel, isCollapsed }: Props) {
+export function JobsHeader({ cities, city, onSelectCity, countLabel, isCollapsed }: Props) {
   const { top } = useSafeAreaInsets();
   const landmark = city ? landmarks[city] : undefined;
   const height = top + (isCollapsed ? COLLAPSED_HEIGHT : EXPANDED_HEIGHT);
@@ -24,10 +30,17 @@ export function JobsHeader({ city, countLabel, isCollapsed }: Props) {
     <View style={{ height, paddingTop: top }}>
       {!isCollapsed && (
         <View style={styles.scene}>
-          <CityScene city={city} />
+          {/* Şehir listesi değişince baştan kurulur; eski kaydırma konumu yanlış şehri seçmesin. */}
+          <CityPager
+            key={cities.join()}
+            options={[null, ...cities]}
+            selectedCity={city}
+            onSelect={onSelectCity}
+          />
         </View>
       )}
-      <View style={[styles.titles, isCollapsed && styles.collapsedTitles]}>
+      {/* Dokunmalar yazılardan geçer; sahne yazıların üstünden de kaydırılabilir. */}
+      <View pointerEvents="none" style={[styles.titles, isCollapsed && styles.collapsedTitles]}>
         <Text
           accessibilityRole="header"
           maxFontSizeMultiplier={1.3}
@@ -56,7 +69,7 @@ export function JobsHeader({ city, countLabel, isCollapsed }: Props) {
 const styles = StyleSheet.create({
   scene: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
   titles: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
-  collapsedTitles: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
+  collapsedTitles: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { fontFamily: fonts.bold, fontSize: fontSize.heading, color: colors.onNight },
   collapsedTitle: { fontSize: fontSize.title },
   count: { color: colors.light },

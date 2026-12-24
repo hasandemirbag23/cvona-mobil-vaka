@@ -15,7 +15,7 @@ export default function CitiesScreen() {
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: bottom + spacing.xl }}>
       <Text style={styles.hint}>
-        Ana ekranda bu şehirler, bu sırayla görünür.
+        Ana ekranda yana kaydırınca bu şehirler, bu sırayla gelir.
       </Text>
       {cities.map((city, index) => (
         <View key={city} style={styles.row}>

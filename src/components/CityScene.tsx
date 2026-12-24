@@ -68,16 +68,19 @@ type Props = { city: string | null };
 export function CityScene({ city }: Props) {
   const sky = (city && landmarks[city]?.sky) || sceneColors.sky;
 
+  // Yan yana duran sahneler aynı kimliği kullanırsa web'de hepsi ilk gökyüzünü alır.
+  const skyId = `sky${sky.top}${sky.bottom}`.replaceAll('#', '-');
+
   return (
     <View style={StyleSheet.absoluteFill}>
       <Svg {...svgProps}>
         <Defs>
-          <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={skyId} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0.2" stopColor={sky.top} />
             <Stop offset="1" stopColor={sky.bottom} />
           </LinearGradient>
         </Defs>
-        <Rect width={WIDTH} height={HEIGHT} fill="url(#sky)" />
+        <Rect width={WIDTH} height={HEIGHT} fill={`url(#${skyId})`} />
         <Path d={distantPath} fill={sceneColors.distant} opacity={0.5} />
         <Path d={nearPath} fill={sceneColors.silhouette} />
         <Path d={windowsPath} fill={sceneColors.light} opacity={0.8} />

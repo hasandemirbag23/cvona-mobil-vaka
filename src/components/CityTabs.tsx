@@ -26,7 +26,7 @@ export function CityTabs({ cities, selectedCity, onSelect }: Props) {
   const scrollRef = useRef<ScrollViewInstance>(null);
   const tabPositions = useRef<Record<string, number>>({});
 
-  // Seçili şehrin adı ekranın dışında kalabilir.
+  // Şehir sahne kaydırılarak seçilince adı ekranın dışında kalabilir.
   useEffect(() => {
     const x = tabPositions.current[selectedCity ?? ALL_CITIES] ?? 0;
     scrollRef.current?.scrollTo({ x: Math.max(x - MIN_TOUCH_SIZE, 0), animated: true });

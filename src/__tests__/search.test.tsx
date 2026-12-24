@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 
 import { fetchCities, fetchJobs } from '@/api/jobs';
 import type { JobFilters, JobsPage } from '@/api/types';
@@ -118,4 +119,14 @@ test('aramaya yazılan şehir adı API’ye şehir filtresi olarak gider', async
   await wait(1000);
 
   expect(screen.getByText('Sonuç: mobil, İzmir')).toBeOnTheScreen();
+});
+
+test('sahneyi yana kaydırınca sıradaki şehrin ilanları gelir', async () => {
+  const { width } = Dimensions.get('window');
+  await fireEvent.scroll(screen.getByTestId('city-pager'), {
+    nativeEvent: { contentOffset: { x: width, y: 0 } },
+  });
+  await wait(1000);
+
+  expect(screen.getByText('Sonuç: hepsi, Ankara')).toBeOnTheScreen();
 });
