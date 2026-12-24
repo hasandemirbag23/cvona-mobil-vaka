@@ -4,7 +4,7 @@ import { Tabs } from 'expo-router';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/layout';
 
-const getIconColor = (isFocused: boolean) => (isFocused ? colors.accent : colors.textMuted);
+const getIconColor = (isFocused: boolean) => (isFocused ? colors.text : colors.textMuted);
 
 export default function TabsLayout() {
   return (
@@ -12,9 +12,9 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor: colors.background },
-        tabBarStyle: { backgroundColor: colors.surface, borderTopWidth: 0 },
+        tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.line },
         tabBarLabelStyle: { fontFamily: fonts.medium },
-        tabBarActiveTintColor: colors.accent,
+        tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textMuted,
       }}
     >

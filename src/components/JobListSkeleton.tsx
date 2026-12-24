@@ -1,21 +1,18 @@
 import { StyleSheet, View } from 'react-native';
 
 import { colors } from '@/theme/colors';
-import { radius, spacing } from '@/theme/layout';
+import { spacing } from '@/theme/layout';
 
-const CARD_COUNT = 5;
+const ROW_COUNT = 6;
 
 export function JobListSkeleton() {
   return (
     <View accessible accessibilityLabel="İlanlar yükleniyor" style={styles.list}>
-      {Array.from({ length: CARD_COUNT }, (_, index) => (
-        <View key={index} style={styles.card}>
-          <View style={styles.logo} />
-          <View style={styles.lines}>
-            <View style={[styles.line, styles.titleLine]} />
-            <View style={[styles.line, styles.companyLine]} />
-            <View style={[styles.line, styles.metaLine]} />
-          </View>
+      {Array.from({ length: ROW_COUNT }, (_, index) => (
+        <View key={index} style={styles.row}>
+          <View style={[styles.line, styles.titleLine]} />
+          <View style={[styles.line, styles.companyLine]} />
+          <View style={[styles.line, styles.detailLine]} />
         </View>
       ))}
     </View>
@@ -23,18 +20,15 @@ export function JobListSkeleton() {
 }
 
 const styles = StyleSheet.create({
-  list: { flex: 1, overflow: 'hidden', padding: spacing.lg, paddingTop: 0, gap: spacing.md },
-  card: {
-    flexDirection: 'row',
+  list: { flex: 1, overflow: 'hidden', paddingHorizontal: spacing.lg },
+  row: {
     gap: spacing.md,
-    padding: spacing.lg,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surface,
+    paddingVertical: spacing.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
   },
-  logo: { width: 46, height: 46, borderRadius: radius.md, backgroundColor: colors.surfaceRaised },
-  lines: { flex: 1, gap: spacing.md },
-  line: { height: 14, borderRadius: 7, backgroundColor: colors.surfaceRaised },
-  titleLine: { width: '80%' },
-  companyLine: { width: '45%' },
-  metaLine: { width: '60%' },
+  line: { height: 14, borderRadius: 3, backgroundColor: colors.surface },
+  titleLine: { width: '70%' },
+  companyLine: { width: '35%' },
+  detailLine: { width: '50%' },
 });

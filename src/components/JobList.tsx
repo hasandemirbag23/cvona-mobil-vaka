@@ -63,9 +63,9 @@ export function JobList({ query, onScroll }: Props) {
         <RefreshControl
           refreshing={isRefreshing}
           onRefresh={handleRefresh}
-          colors={[colors.accent]}
-          progressBackgroundColor={colors.surface}
-          tintColor={colors.accent}
+          colors={[colors.text]}
+          progressBackgroundColor={colors.background}
+          tintColor={colors.textMuted}
         />
       }
       ListHeaderComponent={
@@ -92,6 +92,12 @@ export function JobList({ query, onScroll }: Props) {
 }
 
 const styles = StyleSheet.create({
-  list: { flexGrow: 1, paddingHorizontal: spacing.lg, paddingBottom: spacing.xl, gap: spacing.md },
-  refreshError: { fontFamily: fonts.regular, fontSize: fontSize.small, color: colors.textMuted },
+  list: { flexGrow: 1, paddingBottom: spacing.xl },
+  refreshError: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
+    color: colors.textMuted,
+  },
 });

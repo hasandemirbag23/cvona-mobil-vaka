@@ -27,10 +27,10 @@ export function StatusView({ icon, title, message, action }: Props) {
 }
 
 const styles = StyleSheet.create({
+  /** Üstten başlar; ortalansaydı arama yaparken mesaj klavyenin arkasında kalırdı. */
   container: {
     flexGrow: 1,
     alignItems: 'center',
-    justifyContent: 'center',
     padding: spacing.xxl,
     gap: spacing.sm,
   },

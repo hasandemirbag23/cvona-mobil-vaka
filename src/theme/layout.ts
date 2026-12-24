@@ -1,6 +1,6 @@
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
 
-export const radius = { md: 12, lg: 18 };
+export const radius = { md: 12 };
 
 export const fontSize = { small: 13, body: 15, title: 17, heading: 28 };
 

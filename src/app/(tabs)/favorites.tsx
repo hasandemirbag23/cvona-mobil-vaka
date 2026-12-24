@@ -38,10 +38,12 @@ export default function FavoritesScreen() {
   }
 
   return (
-    <View style={[styles.screen, { paddingTop: top + spacing.sm }]}>
-      <Text accessibilityRole="header" style={styles.title}>
-        Favoriler
-      </Text>
+    <View style={styles.screen}>
+      <View style={[styles.header, { paddingTop: top + spacing.sm }]}>
+        <Text accessibilityRole="header" style={styles.title}>
+          Favoriler
+        </Text>
+      </View>
       {isOffline && (
         <Text accessibilityLiveRegion="polite" style={styles.offline}>
           Bağlantı yok, kayıtlı bilgiler gösteriliyor
@@ -56,9 +58,9 @@ export default function FavoritesScreen() {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            colors={[colors.accent]}
-            progressBackgroundColor={colors.surface}
-            tintColor={colors.accent}
+            colors={[colors.text]}
+            progressBackgroundColor={colors.background}
+            tintColor={colors.textMuted}
           />
         }
         ListEmptyComponent={
@@ -75,19 +77,19 @@ export default function FavoritesScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  title: {
+  header: {
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.md,
-    fontFamily: fonts.bold,
-    fontSize: fontSize.heading,
-    color: colors.text,
+    backgroundColor: colors.night,
   },
+  title: { fontFamily: fonts.bold, fontSize: fontSize.heading, color: colors.onNight },
   offline: {
     paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.md,
+    paddingVertical: spacing.md,
     fontFamily: fonts.medium,
     fontSize: fontSize.body,
-    color: colors.accent,
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
-  list: { flexGrow: 1, paddingHorizontal: spacing.lg, paddingBottom: spacing.xl, gap: spacing.md },
+  list: { flexGrow: 1, paddingBottom: spacing.xl },
 });

@@ -6,18 +6,19 @@ import { fonts, fontSize, MIN_TOUCH_SIZE, radius, spacing } from '@/theme/layout
 
 type Props = {
   value: string;
+  placeholder: string;
   onChange: (value: string) => void;
   onFocusChange: (isFocused: boolean) => void;
 };
 
-export function SearchInput({ value, onChange, onFocusChange }: Props) {
+export function SearchInput({ value, placeholder, onChange, onFocusChange }: Props) {
   return (
     <View style={styles.container}>
-      <MaterialIcons name="search" size={22} color={colors.onInputMuted} />
+      <MaterialIcons name="search" size={22} color={colors.textMuted} />
       <TextInput
         accessibilityLabel="İlan ara"
-        placeholder="İş, şirket veya şehir ara"
-        placeholderTextColor={colors.onInputMuted}
+        placeholder={placeholder}
+        placeholderTextColor={colors.textMuted}
         value={value}
         onChangeText={onChange}
         onFocus={() => onFocusChange(true)}
@@ -33,7 +34,7 @@ export function SearchInput({ value, onChange, onFocusChange }: Props) {
           onPress={() => onChange('')}
           style={styles.clear}
         >
-          <MaterialIcons name="close" size={20} color={colors.onInputMuted} />
+          <MaterialIcons name="close" size={20} color={colors.textMuted} />
         </Pressable>
       )}
     </View>
@@ -42,13 +43,13 @@ export function SearchInput({ value, onChange, onFocusChange }: Props) {
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: MIN_TOUCH_SIZE,
-    marginHorizontal: spacing.lg,
     paddingLeft: spacing.md,
     borderRadius: radius.md,
-    backgroundColor: colors.input,
+    backgroundColor: colors.background,
   },
   input: {
     flex: 1,
@@ -56,7 +57,7 @@ const styles = StyleSheet.create({
     marginLeft: spacing.sm,
     fontFamily: fonts.regular,
     fontSize: fontSize.body,
-    color: colors.onInput,
+    color: colors.text,
   },
   clear: {
     width: MIN_TOUCH_SIZE,

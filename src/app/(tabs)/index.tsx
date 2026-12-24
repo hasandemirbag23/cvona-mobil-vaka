@@ -9,6 +9,7 @@ import { SearchInput } from '@/components/SearchInput';
 import { useCollapsibleHeader } from '@/hooks/useCollapsibleHeader';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useJobs } from '@/hooks/useJobs';
+import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/layout';
 
 const SEARCH_DELAY_MS = 400;
@@ -33,19 +34,22 @@ export default function JobsScreen() {
 
   return (
     <View style={styles.screen}>
-      <JobsHeader
-        city={city}
-        totalCount={isWaitingForTyping ? undefined : query.totalCount}
-        isCollapsed={isHeaderCollapsed}
-      />
-      <View style={!isHeaderCollapsed && styles.overlappingFilters}>
-        <SearchInput
-          value={searchText}
-          onChange={setSearchText}
-          onFocusChange={setIsSearchFocused}
+      <View style={styles.top}>
+        <JobsHeader
+          city={city}
+          totalCount={isWaitingForTyping ? undefined : query.totalCount}
+          isCollapsed={isHeaderCollapsed}
         />
-        <CityFilter selectedCity={city} onSelect={selectCity} />
+        <View style={[styles.search, !isHeaderCollapsed && styles.overlappingSearch]}>
+          <SearchInput
+            value={searchText}
+            placeholder={city ? `${city} ilanlarında ara` : 'İş, şirket veya şehir ara'}
+            onChange={setSearchText}
+            onFocusChange={setIsSearchFocused}
+          />
+        </View>
       </View>
+      <CityFilter selectedCity={city} onSelect={selectCity} />
       {isWaitingForTyping ? (
         <JobListSkeleton />
       ) : (
@@ -57,6 +61,8 @@ export default function JobsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  top: { paddingBottom: spacing.lg, backgroundColor: colors.night },
+  search: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg },
   /** Arama kutusu şehir sahnesinin alt kenarına biner. */
-  overlappingFilters: { marginTop: -spacing.xl },
+  overlappingSearch: { marginTop: -spacing.xl },
 });

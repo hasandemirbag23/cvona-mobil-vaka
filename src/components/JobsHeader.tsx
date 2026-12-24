@@ -57,8 +57,8 @@ const styles = StyleSheet.create({
   scene: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
   titles: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   collapsedTitles: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
-  title: { fontFamily: fonts.bold, fontSize: fontSize.heading, color: colors.text },
+  title: { fontFamily: fonts.bold, fontSize: fontSize.heading, color: colors.onNight },
   collapsedTitle: { fontSize: fontSize.title },
-  count: { color: colors.accent },
-  landmark: { fontFamily: fonts.medium, fontSize: fontSize.body, color: colors.text },
+  count: { color: colors.light },
+  landmark: { fontFamily: fonts.medium, fontSize: fontSize.body, color: colors.onNight },
 });

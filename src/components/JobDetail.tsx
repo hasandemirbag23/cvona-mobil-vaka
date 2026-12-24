@@ -3,11 +3,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Job } from '@/api/types';
 import { colors } from '@/theme/colors';
-import { fonts, fontSize, radius, spacing } from '@/theme/layout';
+import { fonts, fontSize, spacing } from '@/theme/layout';
 import { formatDate, formatSalary } from '@/utils/format';
 
 import { CityScene } from './CityScene';
-import { CompanyLogo } from './CompanyLogo';
 
 type Props = { job: Job };
 
@@ -22,7 +21,6 @@ export function JobDetail({ job }: Props) {
 
       <View style={styles.content}>
         <View style={styles.heading}>
-          <CompanyLogo company={job.company} />
           <Text accessibilityRole="header" style={styles.title}>
             {job.title}
           </Text>
@@ -72,21 +70,22 @@ function Fact({ label, value }: { label: string; value: string }) {
 const styles = StyleSheet.create({
   scene: { height: 190, overflow: 'hidden' },
   content: { paddingHorizontal: spacing.lg, gap: spacing.xl },
-  /** Şirket logosu şehir sahnesinin alt kenarına biner. */
-  heading: { marginTop: -spacing.xxl, gap: spacing.sm },
+  heading: { marginTop: spacing.xl, gap: spacing.xs },
   title: { fontFamily: fonts.bold, fontSize: 24, lineHeight: 30, color: colors.text },
   company: { fontFamily: fonts.regular, fontSize: fontSize.title, color: colors.textMuted },
-  facts: {
-    padding: spacing.lg,
-    gap: spacing.md,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surface,
+  facts: { borderTopWidth: 1, borderTopColor: colors.line },
+  fact: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: spacing.lg,
+    paddingVertical: spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
   },
-  fact: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.lg },
   factLabel: { fontFamily: fonts.regular, fontSize: fontSize.body, color: colors.textMuted },
   factValue: {
     flexShrink: 1,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
     fontSize: fontSize.body,
     color: colors.text,
     textAlign: 'right',
@@ -96,5 +95,5 @@ const styles = StyleSheet.create({
   text: { fontFamily: fonts.regular, fontSize: fontSize.body, lineHeight: 23, color: colors.text },
   requirement: { flexDirection: 'row', gap: spacing.md },
   requirementText: { flex: 1 },
-  bullet: { width: 6, height: 6, marginTop: 9, borderRadius: 3, backgroundColor: colors.accent },
+  bullet: { width: 6, height: 6, marginTop: 9, backgroundColor: colors.textMuted },
 });

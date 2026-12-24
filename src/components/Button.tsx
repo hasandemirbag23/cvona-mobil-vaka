@@ -24,8 +24,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: spacing.xl,
     borderRadius: radius.md,
-    backgroundColor: colors.accent,
+    backgroundColor: colors.night,
   },
   pressed: { opacity: 0.8 },
-  label: { fontFamily: fonts.bold, fontSize: fontSize.body, color: colors.onAccent },
+  label: { fontFamily: fonts.bold, fontSize: fontSize.body, color: colors.onNight },
 });

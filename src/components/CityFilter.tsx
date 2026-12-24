@@ -1,8 +1,8 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { useCities } from '@/hooks/useCities';
 import { colors } from '@/theme/colors';
-import { fonts, fontSize, MIN_TOUCH_SIZE, radius, spacing } from '@/theme/layout';
+import { fonts, fontSize, MIN_TOUCH_SIZE, spacing } from '@/theme/layout';
 
 type Props = { selectedCity: string | null; onSelect: (city: string | null) => void };
 
@@ -17,9 +17,9 @@ export function CityFilter({ selectedCity, onSelect }: Props) {
       style={styles.scroll}
       contentContainerStyle={styles.content}
     >
-      <Chip label="Tüm şehirler" isSelected={!selectedCity} onPress={() => onSelect(null)} />
+      <CityTab label="Tüm şehirler" isSelected={!selectedCity} onPress={() => onSelect(null)} />
       {cities.map((city) => (
-        <Chip
+        <CityTab
           key={city}
           label={city}
           isSelected={city === selectedCity}
@@ -27,40 +27,37 @@ export function CityFilter({ selectedCity, onSelect }: Props) {
         />
       ))}
       {isError && (
-        <Chip label="Şehirler yüklenemedi, tekrar dene" isSelected={false} onPress={() => refetch()} />
+        <CityTab label="Şehirler yüklenemedi, tekrar dene" isSelected={false} onPress={() => refetch()} />
       )}
     </ScrollView>
   );
 }
 
-type ChipProps = { label: string; isSelected: boolean; onPress: () => void };
+type CityTabProps = { label: string; isSelected: boolean; onPress: () => void };
 
-function Chip({ label, isSelected, onPress }: ChipProps) {
+function CityTab({ label, isSelected, onPress }: CityTabProps) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: isSelected }}
       onPress={onPress}
-      style={styles.touchArea}
+      style={[styles.tab, isSelected && styles.selectedTab]}
     >
-      <View style={[styles.chip, isSelected && styles.selectedChip]}>
-        <Text style={[styles.label, isSelected && styles.selectedLabel]}>{label}</Text>
-      </View>
+      <Text style={[styles.label, isSelected && styles.selectedLabel]}>{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { flexGrow: 0 },
-  content: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, gap: spacing.sm },
-  touchArea: { minHeight: MIN_TOUCH_SIZE, justifyContent: 'center' },
-  chip: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
+  scroll: { flexGrow: 0, flexShrink: 0, borderBottomWidth: 1, borderBottomColor: colors.line },
+  content: { paddingHorizontal: spacing.lg, gap: spacing.xl },
+  tab: {
+    minHeight: MIN_TOUCH_SIZE,
+    justifyContent: 'center',
+    borderBottomWidth: 3,
+    borderBottomColor: 'transparent',
   },
-  selectedChip: { backgroundColor: colors.accent },
-  label: { fontFamily: fonts.medium, fontSize: fontSize.body, color: colors.text },
-  selectedLabel: { fontFamily: fonts.bold, color: colors.onAccent },
+  selectedTab: { borderBottomColor: colors.text },
+  label: { fontFamily: fonts.medium, fontSize: fontSize.body, color: colors.textMuted },
+  selectedLabel: { color: colors.text },
 });

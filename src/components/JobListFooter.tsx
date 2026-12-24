@@ -8,7 +8,7 @@ import { Button } from './Button';
 type Props = { isLoading: boolean; hasError: boolean; onRetry: () => void };
 
 export function JobListFooter({ isLoading, hasError, onRetry }: Props) {
-  if (isLoading) return <ActivityIndicator color={colors.accent} style={styles.footer} />;
+  if (isLoading) return <ActivityIndicator color={colors.text} style={styles.footer} />;
   if (!hasError) return null;
   return (
     <View style={styles.footer}>

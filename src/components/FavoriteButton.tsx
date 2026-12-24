@@ -6,9 +6,10 @@ import { useFavorites, useIsFavorite } from '@/store/favorites';
 import { colors } from '@/theme/colors';
 import { MIN_TOUCH_SIZE } from '@/theme/layout';
 
-type Props = { job: JobSummary };
+/** `outlineColor`, düğme koyu bir zeminde duruyorsa boş kalbin rengini değiştirir. */
+type Props = { job: JobSummary; outlineColor?: string };
 
-export function FavoriteButton({ job }: Props) {
+export function FavoriteButton({ job, outlineColor = colors.textMuted }: Props) {
   const isFavorite = useIsFavorite(job.id);
   const toggle = useFavorites((state) => state.toggle);
 
@@ -22,7 +23,7 @@ export function FavoriteButton({ job }: Props) {
       <MaterialIcons
         name={isFavorite ? 'favorite' : 'favorite-border'}
         size={24}
-        color={isFavorite ? colors.favorite : colors.textMuted}
+        color={isFavorite ? colors.favorite : outlineColor}
       />
     </Pressable>
   );

@@ -28,7 +28,7 @@ export default function JobDetailScreen() {
   if (job) {
     return (
       <>
-        <Stack.Screen options={{ headerRight: () => <FavoriteButton job={job} /> }} />
+        <Stack.Screen options={{ headerRight: () => <FavoriteButton job={job} outlineColor={colors.onNight} /> }} />
         <JobDetail job={job} />
       </>
     );
@@ -38,7 +38,7 @@ export default function JobDetailScreen() {
     <ActivityIndicator
       accessibilityLabel="İlan yükleniyor"
       size="large"
-      color={colors.accent}
+      color={colors.text}
       style={styles.loading}
     />
   );
