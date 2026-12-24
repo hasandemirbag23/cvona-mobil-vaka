@@ -9,10 +9,11 @@ import { fonts, fontSize, radius, spacing } from '@/theme/layout';
 import { formatSalary } from '@/utils/format';
 
 import { CompanyLogo } from './CompanyLogo';
+import { FavoriteButton } from './FavoriteButton';
 
-type Props = { job: JobSummary };
+type Props = { job: JobSummary; isClosed?: boolean };
 
-export const JobCard = memo(function JobCard({ job }: Props) {
+export const JobCard = memo(function JobCard({ job, isClosed = false }: Props) {
   const router = useRouter();
 
   return (
@@ -24,6 +25,7 @@ export const JobCard = memo(function JobCard({ job }: Props) {
       >
         <CompanyLogo company={job.company} />
         <View style={styles.info}>
+          {isClosed && <Text style={styles.closed}>Yayından kaldırıldı</Text>}
           <Text numberOfLines={2} style={styles.title}>
             {job.title}
           </Text>
@@ -35,6 +37,9 @@ export const JobCard = memo(function JobCard({ job }: Props) {
           {job.salaryRange && <Text style={styles.salary}>{formatSalary(job.salaryRange)}</Text>}
         </View>
       </Pressable>
+      <View style={styles.favorite}>
+        <FavoriteButton job={job} />
+      </View>
     </View>
   );
 });
@@ -57,9 +62,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     backgroundColor: colors.surface,
   },
-  content: { flex: 1, flexDirection: 'row', gap: spacing.md, padding: spacing.lg },
+  content: { flex: 1, flexDirection: 'row', gap: spacing.md, padding: spacing.lg, paddingRight: 0 },
+  favorite: { padding: spacing.xs },
   pressed: { opacity: 0.7 },
   info: { flex: 1 },
+  closed: { fontFamily: fonts.bold, fontSize: fontSize.small, color: colors.favorite },
   title: { fontFamily: fonts.bold, fontSize: fontSize.title, color: colors.text },
   company: { fontFamily: fonts.regular, fontSize: fontSize.body, color: colors.textMuted },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.md, marginTop: spacing.sm },

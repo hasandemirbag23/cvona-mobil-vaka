@@ -11,7 +11,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { queryClient } from '@/api/queryClient';
+import { useFavorites } from '@/store/favorites';
 import { colors } from '@/theme/colors';
+import { fonts } from '@/theme/layout';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -21,8 +23,10 @@ export default function RootLayout() {
     Onest_500Medium,
     Onest_700Bold,
   });
-  // Yazı tipi yüklenemezse sistem yazı tipiyle devam edilir.
-  const isReady = areFontsLoaded || fontError !== null;
+  const areFavoritesReady = useFavorites((state) => state.isReady);
+  // Yazı tipi yüklenemezse sistem yazı tipiyle devam edilir. Favoriler okunmadan ekran
+  // çizilirse kalpler bir an boş görünür.
+  const isReady = (areFontsLoaded || fontError !== null) && areFavoritesReady;
 
   useEffect(() => {
     if (isReady) SplashScreen.hideAsync();
@@ -32,8 +36,18 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Stack screenOptions={{ contentStyle: { backgroundColor: colors.background } }}>
+      <Stack
+        screenOptions={{
+          contentStyle: { backgroundColor: colors.background },
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
+          headerTitleStyle: { fontFamily: fonts.bold },
+          headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
+        }}
+      >
         <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="job/[id]" options={{ title: 'İlan detayı' }} />
       </Stack>
       <StatusBar style="light" />
     </QueryClientProvider>
