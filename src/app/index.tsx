@@ -1,5 +1,5 @@
-import { Text } from 'react-native';
+import { JobList } from '@/components/JobList';
 
 export default function JobsScreen() {
-  return <Text>İlanlar</Text>;
+  return <JobList filters={{ search: '', city: null }} />;
 }
