@@ -112,3 +112,10 @@ test('seçili şehirde sonuç yoksa filtre kaldırılıp aynı arama tüm şehir
 
   expect(screen.getByText('Sonuç: mobil, tüm şehirler')).toBeOnTheScreen();
 });
+
+test('aramaya yazılan şehir adı API’ye şehir filtresi olarak gider', async () => {
+  await type('izmir mobil');
+  await wait(1000);
+
+  expect(screen.getByText('Sonuç: mobil, İzmir')).toBeOnTheScreen();
+});
