@@ -23,7 +23,12 @@ export type JobsPage = {
   hasNext: boolean;
 };
 
+/** API'de çalışma şekillerini veren bir adres yok; ilanlarda geçen değerler bunlar. */
+export const WORK_TYPES = ['Tam zamanlı', 'Yarı zamanlı', 'Staj'] as const;
+export type WorkType = (typeof WORK_TYPES)[number];
+
 export type JobFilters = {
   search: string;
   city: string | null;
+  workType: WorkType | null;
 };

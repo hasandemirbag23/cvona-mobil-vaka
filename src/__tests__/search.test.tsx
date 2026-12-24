@@ -97,3 +97,18 @@ test('arama ve şehir filtresi birlikte API’ye gönderilir', async () => {
 
   expect(screen.getByText('Sonuç: yazılım, İzmir')).toBeOnTheScreen();
 });
+
+test('seçili şehirde sonuç yoksa filtre kaldırılıp aynı arama tüm şehirlerde yapılabilir', async () => {
+  jest.mocked(fetchJobs).mockImplementation(async (filters) =>
+    filters.city ? { ...createPage(filters), items: [], totalCount: 0 } : createPage(filters),
+  );
+  await type('mobil');
+  await selectCity('İzmir');
+  await wait(1000);
+  expect(screen.getByText('“mobil” ile eşleşen ilan yok. Seçili filtre: İzmir.')).toBeOnTheScreen();
+
+  await fireEvent.press(screen.getByRole('button', { name: 'Filtreleri kaldır' }));
+  await wait(1000);
+
+  expect(screen.getByText('Sonuç: mobil, tüm şehirler')).toBeOnTheScreen();
+});

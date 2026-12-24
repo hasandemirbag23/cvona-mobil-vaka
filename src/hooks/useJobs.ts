@@ -42,5 +42,12 @@ export function useJobs(filters: JobFilters) {
     return query.refetch();
   }
 
-  return { ...query, jobs, totalCount: pages?.[0]?.totalCount, refresh };
+  function getCountLabel(): string | undefined {
+    if (!pages) return undefined;
+    if (!filters.workType) return `${pages[0].totalCount} ilan`;
+    // API'nin toplamı çalışma şeklini hesaba katmaz; kesin sayı liste bitince bilinir.
+    return query.hasNextPage ? `${jobs.length}+ ilan` : `${jobs.length} ilan`;
+  }
+
+  return { ...query, jobs, countLabel: getCountLabel(), refresh };
 }

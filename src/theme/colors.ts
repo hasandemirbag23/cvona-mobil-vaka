@@ -10,6 +10,7 @@ export const colors = {
   night: '#0F1A30',
   onNight: '#FFFFFF',
   light: '#FFC46B',
+  backdrop: 'rgba(8, 14, 28, 0.55)',
 };
 
 export const sceneColors = {

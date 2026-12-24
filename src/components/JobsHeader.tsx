@@ -13,9 +13,9 @@ const COLLAPSED_HEIGHT = 52;
 /** Başlık küçülünce listeye kalan ek alan. */
 export const HEADER_COLLAPSE_DISTANCE = EXPANDED_HEIGHT - COLLAPSED_HEIGHT;
 
-type Props = { city: string | null; totalCount?: number; isCollapsed: boolean };
+type Props = { city: string | null; countLabel?: string; isCollapsed: boolean };
 
-export function JobsHeader({ city, totalCount, isCollapsed }: Props) {
+export function JobsHeader({ city, countLabel, isCollapsed }: Props) {
   const { top } = useSafeAreaInsets();
   const landmark = city ? landmarks[city] : undefined;
   const height = top + (isCollapsed ? COLLAPSED_HEIGHT : EXPANDED_HEIGHT);
@@ -35,12 +35,12 @@ export function JobsHeader({ city, totalCount, isCollapsed }: Props) {
         >
           {city ?? 'Tüm şehirler'}
         </Text>
-        {totalCount !== undefined && (
+        {countLabel && (
           <Text
             maxFontSizeMultiplier={1.3}
             style={[styles.title, styles.count, isCollapsed && styles.collapsedTitle]}
           >
-            {totalCount} ilan
+            {countLabel}
           </Text>
         )}
         {!isCollapsed && landmark && (

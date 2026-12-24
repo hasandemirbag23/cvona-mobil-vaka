@@ -9,7 +9,7 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 
-import type { JobSummary } from '@/api/types';
+import type { JobFilters, JobSummary } from '@/api/types';
 import type { useJobs } from '@/hooks/useJobs';
 import { colors } from '@/theme/colors';
 import { fonts, fontSize, spacing } from '@/theme/layout';
@@ -18,17 +18,19 @@ import { ErrorView } from './ErrorView';
 import { JobCard } from './JobCard';
 import { JobListFooter } from './JobListFooter';
 import { JobListSkeleton } from './JobListSkeleton';
-import { StatusView } from './StatusView';
+import { NoJobsView } from './NoJobsView';
 
 const renderJob: ListRenderItem<JobSummary> = ({ item }) => <JobCard job={item} />;
 const getJobKey = (job: JobSummary) => String(job.id);
 
 type Props = {
   query: ReturnType<typeof useJobs>;
+  filters: JobFilters;
+  onClearFilters: () => void;
   onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
 };
 
-export function JobList({ query, onScroll }: Props) {
+export function JobList({ query, filters, onClearFilters, onScroll }: Props) {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   async function handleRefresh() {
@@ -74,11 +76,7 @@ export function JobList({ query, onScroll }: Props) {
         ) : undefined
       }
       ListEmptyComponent={
-        <StatusView
-          icon="search-off"
-          title="İlan bulunamadı"
-          message="Başka bir kelime veya şehir deneyebilirsin."
-        />
+        <NoJobsView filters={filters} onClearFilters={onClearFilters} />
       }
       ListFooterComponent={
         <JobListFooter

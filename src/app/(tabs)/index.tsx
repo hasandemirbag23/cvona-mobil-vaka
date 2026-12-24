@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import type { WorkType } from '@/api/types';
 import { CityFilter } from '@/components/CityFilter';
 import { HEADER_COLLAPSE_DISTANCE, JobsHeader } from '@/components/JobsHeader';
 import { JobList } from '@/components/JobList';
 import { JobListSkeleton } from '@/components/JobListSkeleton';
 import { SearchInput } from '@/components/SearchInput';
+import { WorkTypeFilter } from '@/components/WorkTypeFilter';
 import { useCollapsibleHeader } from '@/hooks/useCollapsibleHeader';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useJobs } from '@/hooks/useJobs';
@@ -17,6 +19,7 @@ const SEARCH_DELAY_MS = 400;
 export default function JobsScreen() {
   const [searchText, setSearchText] = useState('');
   const [city, setCity] = useState<string | null>(null);
+  const [workType, setWorkType] = useState<WorkType | null>(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const header = useCollapsibleHeader(HEADER_COLLAPSE_DISTANCE);
 
@@ -24,7 +27,7 @@ export default function JobsScreen() {
   const search = useDebouncedValue(typedSearch, SEARCH_DELAY_MS);
   // Yazı değişti ama istek henüz gitmedi: eski aramanın sonucu ekranda kalmamalı.
   const isWaitingForTyping = typedSearch !== search;
-  const query = useJobs({ search, city });
+  const query = useJobs({ search, city, workType });
   const isHeaderCollapsed = header.isCollapsed || isSearchFocused;
 
   function selectCity(nextCity: string | null) {
@@ -32,12 +35,17 @@ export default function JobsScreen() {
     header.changeCollapsed(false);
   }
 
+  function clearFilters() {
+    selectCity(null);
+    setWorkType(null);
+  }
+
   return (
     <View style={styles.screen}>
       <View style={styles.top}>
         <JobsHeader
           city={city}
-          totalCount={isWaitingForTyping ? undefined : query.totalCount}
+          countLabel={isWaitingForTyping ? undefined : query.countLabel}
           isCollapsed={isHeaderCollapsed}
         />
         <View style={[styles.search, !isHeaderCollapsed && styles.overlappingSearch]}>
@@ -47,13 +55,20 @@ export default function JobsScreen() {
             onChange={setSearchText}
             onFocusChange={setIsSearchFocused}
           />
+          <WorkTypeFilter selected={workType} onSelect={setWorkType} />
         </View>
       </View>
       <CityFilter selectedCity={city} onSelect={selectCity} />
       {isWaitingForTyping ? (
         <JobListSkeleton />
       ) : (
-        <JobList key={`${search}|${city}`} query={query} onScroll={header.handleScroll} />
+        <JobList
+          key={`${search}|${city}|${workType}`}
+          query={query}
+          filters={{ search, city, workType }}
+          onClearFilters={clearFilters}
+          onScroll={header.handleScroll}
+        />
       )}
     </View>
   );
