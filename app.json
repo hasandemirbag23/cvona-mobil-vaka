@@ -5,7 +5,8 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0F1A30",
     "ios": {
       "supportsTablet": true
     },
@@ -23,7 +24,8 @@
       "expo-router",
       "expo-status-bar",
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      "expo-splash-screen"
     ],
     "scheme": "cvonamobilvaka"
   }
