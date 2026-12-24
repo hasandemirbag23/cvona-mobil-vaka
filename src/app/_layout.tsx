@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 
 import { queryClient } from '@/api/queryClient';
 import { useFavorites } from '@/store/favorites';
+import { useMyCitiesStore } from '@/store/myCities';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/layout';
 
@@ -24,9 +25,10 @@ export default function RootLayout() {
     Onest_700Bold,
   });
   const areFavoritesReady = useFavorites((state) => state.isReady);
+  const areCitiesReady = useMyCitiesStore((state) => state.isReady);
   // Yazı tipi yüklenemezse sistem yazı tipiyle devam edilir. Favoriler okunmadan ekran
   // çizilirse kalpler bir an boş görünür.
-  const isReady = (areFontsLoaded || fontError !== null) && areFavoritesReady;
+  const isReady = (areFontsLoaded || fontError !== null) && areFavoritesReady && areCitiesReady;
 
   useEffect(() => {
     if (isReady) SplashScreen.hideAsync();
@@ -48,6 +50,7 @@ export default function RootLayout() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="job/[id]" options={{ title: 'İlan detayı' }} />
+        <Stack.Screen name="cities" options={{ title: 'Şehirlerim' }} />
       </Stack>
       <StatusBar style="light" />
     </QueryClientProvider>
