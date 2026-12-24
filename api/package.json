@@ -1,0 +1,1 @@
+{ "name": "ornek-ilan-api", "private": true, "type": "commonjs", "scripts": { "start": "node sunucu.js" } }
