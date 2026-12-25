@@ -49,7 +49,12 @@ beforeEach(async () => {
 
 test('ilan karttaki kalple favorilere eklenir ve çıkarılır', async () => {
   const user = userEvent.setup();
-  await render(<JobCard job={job} />);
+  jest.mocked(fetchJob).mockRejectedValue(new ConnectionError());
+  await render(
+    <QueryClientProvider client={new QueryClient(QUERY_OPTIONS)}>
+      <JobCard job={job} />
+    </QueryClientProvider>,
+  );
 
   await user.press(screen.getByRole('button', { name: 'Favorilere ekle' }));
   expect(useFavorites.getState().favorites[job.id].job).toEqual(job);

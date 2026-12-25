@@ -42,15 +42,15 @@
 
 **Bedeli:** İki kütüphane var ve hangi verinin nerede durduğunu bilmek gerekiyor.
 
-### 5. Telefonda favorilerin özetini ve seçilen şehirleri saklıyorum
+### 5. Telefonda favori ilanları ve seçilen şehirleri saklıyorum
 
-**Karar:** Her favorinin özetini (başlık, şirket, şehir, çalışma şekli, yayın tarihi, maaş), eklenme zamanını ve kaldırılıp kaldırılmadığını AsyncStorage'da saklıyorum. Kullanıcının seçtiği şehirlerin adları ve sırası da orada. İlan listesini, açıklamaları ve aramaları saklamıyorum.
+**Karar:** Her favorinin bilgilerini (başlık, şirket, şehir, çalışma şekli, yayın tarihi, maaş, açıklama, aranan nitelikler), eklenme zamanını ve kaldırılıp kaldırılmadığını AsyncStorage'da saklıyorum. Kullanıcının seçtiği şehirlerin adları ve sırası da orada. Favori olmayan ilanları ve aramaları saklamıyorum.
 
 **Neden:** Yalnızca `id` saklasaydım bağlantı yokken favorilerde gösterecek bir şey olmazdı. İlan listesi ise hızla eskiyor; dünkü listeyi göstermek kapanmış ilanları açık gibi göstermek olurdu.
 
 **Alternatif:** Yalnızca `id` saklamak veya SQLite ile bütün ilanları saklamak.
 
-**Bedeli:** Bağlantı yokken özet eski kalabiliyor; bağlantı gelip Favoriler açılınca güncelleniyor. İlan detayı da bağlantı yokken açılmıyor.
+**Bedeli:** Bağlantı yokken kayıt eski kalabiliyor; bağlantı gelip Favoriler açılınca güncelleniyor. Favori olmayan ilanın detayı bağlantı yokken açılmıyor.
 
 ## Düşünme sorusu: Zeynep'in favorisi
 
@@ -61,7 +61,7 @@
 
 **2. Bunun için telefonda hangi bilgileri saklardım?**
 
-- **İlanın özeti:** Bağlantı yokken ilanı gösterebilmek için. Yalnızca `id` saklasaydım ekran boş kalırdı.
+- **İlanın bilgileri:** Bağlantı yokken ilanı gösterebilmek için. Yalnızca `id` saklasaydım ekran boş kalırdı.
 - **Eklenme zamanı:** Son eklenen favori üstte dursun diye.
 - **Kaldırıldı bilgisi:** Zeynep bunu bir kez öğrendikten sonra yeniden internetsiz kalsa da etiket görünsün diye.
 
@@ -158,6 +158,18 @@ Bu davranışı kodladım; ayrıntısı "Ek özellikler" bölümünde.
 **Alternatif:** İlanın kapandığını yalnızca detaya girince göstermek.
 
 **Bedeli:** API'de toplu sorgu olmadığı için her favoriye bir istek gidiyor. Çok sayıda favorisi olan bir kullanıcı için API'ye toplu kontrol adresi eklenmesi gerekir.
+
+### Favori ilan detayının bağlantı yokken açılması
+
+**Karar:** Listeden bir ilan favorilere eklenince detayını da indirip favori kaydına yazıyorum (`src/components/FavoriteButton.tsx`, `src/hooks/useJob.ts`). Bağlantı yokken detay ekranı bu kaydı, üstünde bir notla gösteriyor. İlanın kaldırıldığı daha önce öğrenildiyse kayıt yerine "Bu ilan yayından kaldırıldı" mesajı çıkıyor (`src/app/job/[id].tsx`).
+
+**Neden ekledim:** Favoriler bağlantı yokken listeleniyordu ama birine dokununca hata çıkıyordu. Kullanıcı ilanı tam da sonra okumak için kaydediyor.
+
+**Kazandırdığı:** Kaydedilen ilan yolda, bağlantı yokken de baştan sona okunabiliyor.
+
+**Alternatif:** Detayı yalnızca kullanıcı ilanı açınca saklamak. O zaman listeden eklenen favoriler bağlantı yokken açılmazdı.
+
+**Bedeli:** Listeden her favori ekleme fazladan bir istek gönderiyor. Bu istek başarısız olursa detay, Favoriler ekranı bağlantı varken açılana kadar eksik kalıyor.
 
 ### Şehir sahnesi
 

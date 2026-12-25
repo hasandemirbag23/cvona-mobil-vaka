@@ -10,6 +10,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { JobCard } from '@/components/JobCard';
+import { OfflineNote } from '@/components/OfflineNote';
 import { StatusView } from '@/components/StatusView';
 import { useFavoritesCheck } from '@/hooks/useFavoritesCheck';
 import { useFavorites, type Favorite } from '@/store/favorites';
@@ -44,11 +45,7 @@ export default function FavoritesScreen() {
           Favoriler
         </Text>
       </View>
-      {isOffline && (
-        <Text accessibilityLiveRegion="polite" style={styles.offline}>
-          Bağlantı yok, kayıtlı bilgiler gösteriliyor
-        </Text>
-      )}
+      {isOffline && <OfflineNote />}
       <FlatList
         data={favorites}
         renderItem={renderFavorite}
@@ -83,13 +80,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.night,
   },
   title: { fontFamily: fonts.bold, fontSize: fontSize.heading, color: colors.onNight },
-  offline: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    fontFamily: fonts.medium,
-    fontSize: fontSize.body,
-    color: colors.text,
-    backgroundColor: colors.surface,
-  },
   list: { flexGrow: 1, paddingBottom: spacing.xl },
 });

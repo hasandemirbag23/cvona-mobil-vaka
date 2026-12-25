@@ -2,11 +2,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import type { JobSummary } from '@/api/types';
+import type { Job, JobSummary } from '@/api/types';
 
-/** Yalnızca `id` değil ilanın özeti de saklanır; favoriler bağlantı yokken de görünür. */
+/** Yalnızca `id` değil ilanın kendisi de saklanır; favoriler bağlantı yokken de açılır. */
 export type Favorite = {
-  job: JobSummary;
+  /** Listeden eklenince önce özettir, sunucudan detay gelince tamamlanır. */
+  job: JobSummary | Job;
   addedAt: number;
   /** Sunucudan bir kez öğrenilince saklanır; bağlantı yokken de bilinir. */
   isClosed: boolean;
@@ -15,15 +16,10 @@ export type Favorite = {
 type FavoritesState = {
   favorites: Record<number, Favorite>;
   isReady: boolean;
-  toggle: (job: JobSummary) => void;
+  toggle: (job: JobSummary | Job) => void;
   /** Sunucudan gelen güncel bilgiyi kayıtlı favoriye işler. */
   updateFavorite: (id: number, changes: Partial<Pick<Favorite, 'job' | 'isClosed'>>) => void;
 };
-
-export function toSummary(job: JobSummary): JobSummary {
-  const { id, title, company, city, workType, postedAt, salaryRange } = job;
-  return { id, title, company, city, workType, postedAt, salaryRange };
-}
 
 export const useFavorites = create<FavoritesState>()(
   persist(
@@ -34,7 +30,7 @@ export const useFavorites = create<FavoritesState>()(
       toggle: (job) =>
         set(({ favorites }) => {
           if (!favorites[job.id]) {
-            const favorite = { job: toSummary(job), addedAt: Date.now(), isClosed: false };
+            const favorite = { job, addedAt: Date.now(), isClosed: false };
             return { favorites: { ...favorites, [job.id]: favorite } };
           }
           const { [job.id]: _removed, ...remaining } = favorites;

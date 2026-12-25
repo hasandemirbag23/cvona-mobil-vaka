@@ -15,6 +15,9 @@ export type Job = JobSummary & {
   requirements: string[];
 };
 
+/** Liste yalnızca özeti verir; açıklama ve nitelikler ilan detayıyla gelir. */
+export const hasDetails = (job: JobSummary | Job): job is Job => 'description' in job;
+
 export type JobsPage = {
   items: JobSummary[];
   page: number;
