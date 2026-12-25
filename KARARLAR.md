@@ -34,17 +34,17 @@
 
 ### 4. API verisini, favorileri ve ekran durumunu ayrı yerlerde tutuyorum
 
-**Karar:** API verisi TanStack Query'de (`src/hooks`), favoriler Zustand'da (`src/store/favorites.ts`), arama metni ve seçili şehir ilan ekranının kendi durumunda.
+**Karar:** API verisi TanStack Query'de (`src/hooks`), favoriler ve kullanıcının seçtiği şehirler Zustand'da (`src/store`), arama metni ve seçili şehir ilan ekranının kendi durumunda.
 
-**Neden:** API verisi sayfalanıyor, eskiyor ve hata verebiliyor; TanStack Query bunları hazır çözüyor. Favorileri ise üç ekran birden kullanıyor ve telefonda kalmaları gerekiyor. Zustand'da her kalp yalnızca kendi ilanını dinlediği için birine basınca ekrandaki diğer kartlar yeniden çizilmiyor.
+**Neden:** API verisi sayfalanıyor, eskiyor ve hata verebiliyor; TanStack Query bunları hazır çözüyor. Favorileri ise üç ekran birden kullanıyor ve telefonda kalmaları gerekiyor. Zustand'da her kalp yalnızca kendi ilanını dinlediği için birine basınca ekrandaki diğer ilanlar yeniden çizilmiyor.
 
 **Alternatif:** Hepsini Redux'ta tutmak veya favoriler için React Context kullanmak.
 
 **Bedeli:** İki kütüphane var ve hangi verinin nerede durduğunu bilmek gerekiyor.
 
-### 5. Telefonda yalnızca favorileri, ilan özetiyle birlikte saklıyorum
+### 5. Telefonda favorilerin özetini ve seçilen şehirleri saklıyorum
 
-**Karar:** Her favorinin özetini (başlık, şirket, şehir, çalışma şekli, yayın tarihi, maaş), eklenme zamanını ve kaldırılıp kaldırılmadığını AsyncStorage'da saklıyorum. İlan listesini, açıklamaları ve aramaları saklamıyorum.
+**Karar:** Her favorinin özetini (başlık, şirket, şehir, çalışma şekli, yayın tarihi, maaş), eklenme zamanını ve kaldırılıp kaldırılmadığını AsyncStorage'da saklıyorum. Kullanıcının seçtiği şehirlerin adları ve sırası da orada. İlan listesini, açıklamaları ve aramaları saklamıyorum.
 
 **Neden:** Yalnızca `id` saklasaydım bağlantı yokken favorilerde gösterecek bir şey olmazdı. İlan listesi ise hızla eskiyor; dünkü listeyi göstermek kapanmış ilanları açık gibi göstermek olurdu.
 
@@ -61,7 +61,7 @@
 
 **2. Bunun için telefonda hangi bilgileri saklardım?**
 
-- **İlanın özeti:** Bağlantı yokken kartı gösterebilmek için. Yalnızca `id` saklasaydım ekran boş kalırdı.
+- **İlanın özeti:** Bağlantı yokken ilanı gösterebilmek için. Yalnızca `id` saklasaydım ekran boş kalırdı.
 - **Eklenme zamanı:** Son eklenen favori üstte dursun diye.
 - **Kaldırıldı bilgisi:** Zeynep bunu bir kez öğrendikten sonra yeniden internetsiz kalsa da etiket görünsün diye.
 
@@ -101,15 +101,51 @@ Bu davranışı kodladım; ayrıntısı "Ek özellikler" bölümünde.
 
 ### Maaşlar TL kabul ediliyor
 
-**Karar:** Maaş aralığını "TL" ile yazıyorum. Maaş yoksa kartta o satırı hiç göstermiyorum, detayda "Belirtilmemiş" yazıyorum (`src/utils/format.ts`, `src/components/JobDetail.tsx`).
+**Karar:** Maaş aralığını "TL" ile yazıyorum. Maaş yoksa listede hiç göstermiyorum, detayda "Belirtilmemiş" yazıyorum (`src/utils/format.ts`, `src/components/JobDetail.tsx`).
 
-**Neden:** API yalnızca en düşük ve en yüksek tutarı gönderiyor, para birimini göndermiyor. Bütün ilanlar Türkiye'deki şehirlerde olduğu için TL varsaydım. İlanların 202'sinde maaş yok; her kartta "Belirtilmemiş" yazmak listeyi kalabalıklaştırırdı.
+**Neden:** API yalnızca en düşük ve en yüksek tutarı gönderiyor, para birimini göndermiyor. Bütün ilanlar Türkiye'deki şehirlerde olduğu için TL varsaydım. İlanların 202'sinde maaş yok; her ilanda "Belirtilmemiş" yazmak listeyi kalabalıklaştırırdı.
 
 **Alternatif:** Para birimi yazmadan yalnızca sayıları göstermek.
 
 **Bedeli:** Başka para birimiyle bir ilan eklenirse yanlış görünür.
 
 ## Ek özellikler
+
+### Çalışma şekline göre filtre
+
+**Karar:** Tam zamanlı, yarı zamanlı ve staj ilanları arama ve şehirle birlikte süzülebiliyor. API bu filtreyi desteklemediği için 50'lik sayfalar istiyorum ve en az 20 uygun ilan bulunana ya da liste bitene kadar devam ediyorum (`src/api/jobs.ts`).
+
+**Neden ekledim:** Staj arayan biri 500 ilanın içinden yaklaşık 100 staj ilanını tek tek ayıklamak zorunda kalıyordu.
+
+**Kazandırdığı:** Yalnızca ekrana inmiş ilanları süzseydim liste neredeyse boş görünebilirdi; böyle her adımda dolu bir liste geliyor.
+
+**Alternatif:** API'ye `workType` parametresi eklemek. Doğrusu bu olurdu ama API'yi değiştirmemem gerekiyordu.
+
+**Bedeli:** Bir adım birden fazla istek gerektirebiliyor. Kesin ilan sayısı liste bitene kadar bilinmediği için başlıkta "20+ ilan" gibi yazıyor. API'ye yeni bir çalışma şekli eklenirse filtreye elle eklenmesi gerekiyor.
+
+### Kullanıcının kendi şehir listesi
+
+**Karar:** Hangi şehirlerin hangi sırayla görüneceğini kullanıcı seçiyor (`src/app/cities.tsx`, `src/store/myCities.ts`). Seçim yapmadıysa bütün şehirler çıkıyor. Sıra, ana ekrandaki şeritte şehre basılı tutup yana sürükleyerek de değişiyor (`src/hooks/useTabDrag.ts`). Şehir tutulunca öne çıkıyor ve telefon hafifçe titriyor (`expo-haptics`); böylece sürüklemenin başladığı parmak şehrin üstünü kapatsa da anlaşılıyor.
+
+**Neden ekledim:** Çoğu kişi iki üç şehirde iş arıyor; ilgilenmediği şehirleri her seferinde kaydırarak geçmesin istedim.
+
+**Kazandırdığı:** Hava durumu uygulamalarındaki gibi, ilgilenilen şehirlere tek kaydırmayla ulaşılıyor.
+
+**Alternatif:** Sürükleyerek sıralama için hazır bir kütüphane kullanmak. İki liste de kısa olduğu için React Native'in kendi dokunma olayları yetti (`src/components/CityOrderList.tsx`).
+
+**Bedeli:** Listeyi bir kez düzenleyen kullanıcıya API'ye sonradan eklenen şehirler kendiliğinden görünmüyor, "Şehir ekle" bölümünden seçmesi gerekiyor. Düzenleme ekranında liste ekrandan uzun olursa sürüklerken sayfa kendiliğinden kaymıyor; ana ekrandaki şerit kayıyor. Basılı tutma ekranda yazmadığı için fark edilmeyebilir, düzenleme ekranı bu yüzden duruyor.
+
+### Aramaya yazılan şehrin tanınması
+
+**Karar:** Üstten bir şehir seçilmemişken aramada bir şehir adı geçerse onu ayırıp API'ye şehir filtresi olarak gönderiyorum (`src/utils/search.ts`).
+
+**Neden ekledim:** API yazılanı tek parça olarak arıyor, bu yüzden "izmir mobil" hiç sonuç vermiyordu.
+
+**Kazandırdığı:** "izmir mobil" ve "eskisehir" gibi aramalar sonuç buluyor.
+
+**Alternatif:** Kullanıcıdan şehri her zaman üstten seçmesini beklemek.
+
+**Bedeli:** Yalnızca şehir adları için çalışıyor; "gelistirici" yazınca "geliştirici" bulunmuyor.
 
 ### Kaldırılan favorinin etiketlenmesi
 
@@ -125,12 +161,12 @@ Bu davranışı kodladım; ayrıntısı "Ek özellikler" bölümünde.
 
 ### Şehir sahnesi
 
-**Karar:** Listenin üstüne, seçilen şehre göre değişen bir gece sahnesi koydum: İstanbul'da Galata Kulesi, Bursa'da Uludağ gibi. Şehir değişince gökyüzünün rengi de değişiyor ve yapı ufuktan yükseliyor. Çizimler `react-native-svg` ile yapılıyor (`src/components/CityScene.tsx`, `src/components/landmarks.ts`).
+**Karar:** Listenin üstüne, seçilen şehre göre değişen bir gece sahnesi koydum: İstanbul'da Galata Kulesi, Bursa'da Uludağ gibi. Sahneyi yana kaydırınca sıradaki şehre geçiliyor. Çizimler `react-native-svg` ile yapılıyor (`src/components/CityPager.tsx`, `src/components/CityScene.tsx`).
 
-**Neden ekledim:** Şehir, bu uygulamadaki tek filtre. Hangi şehirde olduğunu ve orada kaç ilan bulunduğunu kullanıcı okumadan fark etsin istedim.
+**Neden ekledim:** Kullanıcı önce şehre göre seçim yapıyor. Hangi şehirde olduğunu ve orada kaç ilan bulunduğunu kullanıcı okumadan fark etsin istedim.
 
 **Kazandırdığı:** Uygulamaya kendine ait bir görünüm veriyor. Resim dosyası olmadığı için her ekran boyutunda net duruyor.
 
 **Alternatif:** Düz bir başlık veya hazır şehir fotoğrafları.
 
-**Bedeli:** Üstte yer kaplıyor; bu yüzden liste kaydırılınca ve arama yapılırken küçülüyor. API'ye yeni bir şehir eklenirse ona özel yapı çıkmıyor, yalnızca genel şehir görünüyor; her yeni şehir için elle çizim gerekiyor. Uygulama tek bir koyu temayla geliyor, açık tema yok.
+**Bedeli:** Üstte yer kaplıyor; bu yüzden liste kaydırılınca ve arama yapılırken küçülüyor. API'ye yeni bir şehir eklenirse ona özel yapı çıkmıyor, yalnızca genel şehir görünüyor; her yeni şehir için elle çizim gerekiyor. Uygulama tek bir temayla geliyor, telefonun koyu tema ayarını izlemiyor.
