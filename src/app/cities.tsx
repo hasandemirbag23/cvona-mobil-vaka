@@ -1,31 +1,29 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import type { ComponentProps } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { CityOrderList } from '@/components/CityOrderList';
 import { useMyCities } from '@/hooks/useMyCities';
 import { colors } from '@/theme/colors';
 import { fonts, fontSize, MIN_TOUCH_SIZE, spacing } from '@/theme/layout';
 
 export default function CitiesScreen() {
   const { bottom } = useSafeAreaInsets();
-  const { cities, otherCities, isError, refetch, add, remove, moveUp } = useMyCities();
+  const { cities, otherCities, isError, refetch, add, remove, move } = useMyCities();
+  const [isDragging, setIsDragging] = useState(false);
 
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: bottom + spacing.xl }}>
+    <ScrollView
+      scrollEnabled={!isDragging}
+      contentContainerStyle={{ paddingBottom: bottom + spacing.xl }}
+    >
       <Text style={styles.hint}>
-        Ana ekranda yana kaydırınca bu şehirler, bu sırayla gelir.
+        Ana ekranda yana kaydırınca bu şehirler, bu sırayla gelir. Sırayı değiştirmek için soldaki
+        çizgilerden tutup sürükle.
       </Text>
-      {cities.map((city, index) => (
-        <View key={city} style={styles.row}>
-          <Text style={styles.name}>{city}</Text>
-          {index > 0 && (
-            <IconButton icon="arrow-upward" label={`${city}, yukarı taşı`} onPress={() => moveUp(city)} />
-          )}
-          <IconButton icon="close" label={`${city}, çıkar`} onPress={() => remove(city)} />
-        </View>
-      ))}
+      <CityOrderList cities={cities} onMove={move} onRemove={remove} onDragChange={setIsDragging} />
       {cities.length === 0 && !isError && (
         <Text style={styles.hint}>Şehir seçmedin, ana ekranda yalnızca tüm şehirler görünür.</Text>
       )}
@@ -37,8 +35,15 @@ export default function CitiesScreen() {
       )}
       {otherCities.map((city) => (
         <View key={city} style={styles.row}>
-          <Text style={[styles.name, styles.otherName]}>{city}</Text>
-          <IconButton icon="add" label={`${city}, ekle`} onPress={() => add(city)} />
+          <Text style={styles.name}>{city}</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${city}, ekle`}
+            onPress={() => add(city)}
+            style={({ pressed }) => [styles.add, pressed && styles.pressed]}
+          >
+            <MaterialIcons name="add" size={22} color={colors.text} />
+          </Pressable>
         </View>
       ))}
       {isError && (
@@ -48,25 +53,6 @@ export default function CitiesScreen() {
         </View>
       )}
     </ScrollView>
-  );
-}
-
-type IconButtonProps = {
-  icon: ComponentProps<typeof MaterialIcons>['name'];
-  label: string;
-  onPress: () => void;
-};
-
-function IconButton({ icon, label, onPress }: IconButtonProps) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
-    >
-      <MaterialIcons name={icon} size={22} color={colors.text} />
-    </Pressable>
   );
 }
 
@@ -87,8 +73,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.line,
   },
-  name: { flex: 1, fontFamily: fonts.medium, fontSize: fontSize.title, color: colors.text },
-  otherName: { color: colors.textMuted },
+  name: { flex: 1, fontFamily: fonts.medium, fontSize: fontSize.title, color: colors.textMuted },
   sectionTitle: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.xxl,
@@ -97,7 +82,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.title,
     color: colors.text,
   },
-  iconButton: {
+  add: {
     width: MIN_TOUCH_SIZE,
     height: MIN_TOUCH_SIZE,
     alignItems: 'center',

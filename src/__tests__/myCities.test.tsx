@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, userEvent } from '@testing-library/react-native';
+import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 
 import { fetchCities } from '@/api/jobs';
 import CitiesScreen from '@/app/cities';
@@ -17,6 +17,15 @@ jest.mock('@/api/jobs');
 /** Önbellek zamanlayıcısı kurulmaz; yoksa Jest testler bitince beş dakika kapanmaz. */
 const QUERY_OPTIONS = { defaultOptions: { queries: { gcTime: Infinity } } };
 
+const ROW_HEIGHT = 56;
+
+async function drag(label: string, distance: number) {
+  const handle = screen.getByLabelText(label);
+  await fireEvent(handle, 'responderGrant', { nativeEvent: { pageY: 300 } });
+  await fireEvent(handle, 'responderMove', { nativeEvent: { pageY: 300 + distance } });
+  await fireEvent(handle, 'responderRelease');
+}
+
 test('kullanıcının seçtiği şehirler ve sıraları telefonda saklanır', async () => {
   jest.mocked(fetchCities).mockResolvedValue(['Ankara', 'Bursa', 'İzmir']);
   const user = userEvent.setup();
@@ -27,7 +36,7 @@ test('kullanıcının seçtiği şehirler ve sıraları telefonda saklanır', as
   );
 
   await user.press(await screen.findByRole('button', { name: 'Ankara, çıkar' }));
-  await user.press(screen.getByRole('button', { name: 'İzmir, yukarı taşı' }));
+  await drag('Bursa, 1. sırada', ROW_HEIGHT);
   await user.press(screen.getByRole('button', { name: 'Ankara, ekle' }));
 
   // Uygulamanın yeniden açılması: bellek boş başlar, liste telefondaki kayıttan okunur.
