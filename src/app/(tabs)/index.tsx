@@ -29,7 +29,7 @@ export default function JobsScreen() {
   const search = useDebouncedValue(typedSearch, SEARCH_DELAY_MS);
   // Yazı değişti ama istek henüz gitmedi: eski aramanın sonucu ekranda kalmamalı.
   const isWaitingForTyping = typedSearch !== search;
-  const { cities, allCities } = useMyCities();
+  const { cities, allCities, move } = useMyCities();
   // Seçili şehir listeden çıkarıldıysa tüm şehirlere dönülür.
   const city = selectedCity && cities.includes(selectedCity) ? selectedCity : null;
   // Şehir üstten seçildiyse o geçerlidir; yazılan şehir adı yalnızca seçim yokken ayrılır.
@@ -67,7 +67,7 @@ export default function JobsScreen() {
           <WorkTypeFilter selected={workType} onSelect={setWorkType} />
         </View>
       </View>
-      <CityTabs cities={cities} selectedCity={city} onSelect={selectCity} />
+      <CityTabs cities={cities} selectedCity={city} onSelect={selectCity} onMove={move} />
       {isWaitingForTyping ? (
         <JobListSkeleton />
       ) : (

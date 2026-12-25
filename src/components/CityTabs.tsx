@@ -10,52 +10,85 @@ import {
   type ScrollViewInstance,
 } from 'react-native';
 
+import { useTabDrag } from '@/hooks/useTabDrag';
 import { colors } from '@/theme/colors';
-import { fonts, fontSize, MIN_TOUCH_SIZE, spacing } from '@/theme/layout';
+import { fonts, fontSize, MIN_TOUCH_SIZE, radius, spacing } from '@/theme/layout';
 
 type Props = {
   cities: string[];
   selectedCity: string | null;
   onSelect: (city: string | null) => void;
+  onMove: (city: string, index: number) => void;
 };
 
 const ALL_CITIES = 'Tüm şehirler';
+const TAB_GAP = spacing.xl;
+const LONG_PRESS_MS = 300;
 
-export function CityTabs({ cities, selectedCity, onSelect }: Props) {
+export function CityTabs({ cities, selectedCity, onSelect, onMove }: Props) {
   const router = useRouter();
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const tabPositions = useRef<Record<string, number>>({});
+  const { draggedIndex, layouts, scrollProps, startDrag, getOffset } = useTabDrag({
+    cities,
+    gap: TAB_GAP,
+    scrollRef,
+    onMove,
+  });
 
   // Şehir sahne kaydırılarak seçilince adı ekranın dışında kalabilir.
   useEffect(() => {
-    const x = tabPositions.current[selectedCity ?? ALL_CITIES] ?? 0;
+    const x = layouts.current[selectedCity ?? ALL_CITIES]?.x ?? 0;
     scrollRef.current?.scrollTo({ x: Math.max(x - MIN_TOUCH_SIZE, 0), animated: true });
-  }, [selectedCity]);
+  }, [selectedCity, layouts]);
 
   return (
     <View style={styles.row}>
       <ScrollView
         ref={scrollRef}
         horizontal
+        {...scrollProps}
         showsHorizontalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.tabs}
       >
-        {[null, ...cities].map((city) => {
+        {[null, ...cities].map((city, position) => {
           const label = city ?? ALL_CITIES;
           const isSelected = city === selectedCity;
+          // "Tüm şehirler" hep başta durur, sıralamaya girmez.
+          const index = position - 1;
+          const isDragged = index === draggedIndex;
+          const isFaded = draggedIndex !== undefined && !isDragged;
           return (
             <Pressable
               key={label}
               accessibilityRole="button"
               accessibilityState={{ selected: isSelected }}
               onPress={() => onSelect(city)}
+              delayLongPress={LONG_PRESS_MS}
+              onLongPress={
+                city ? ({ nativeEvent }) => startDrag(index, nativeEvent.pageX) : undefined
+              }
               onLayout={({ nativeEvent }) => {
-                tabPositions.current[label] = nativeEvent.layout.x;
+                layouts.current[label] = nativeEvent.layout;
               }}
-              style={[styles.tab, isSelected && styles.selectedTab]}
+              style={[
+                styles.tab,
+                isSelected && styles.selectedTab,
+                isDragged && styles.draggedTab,
+                isFaded && styles.fadedTab,
+                { transform: [{ translateX: getOffset(index) }, { scale: isDragged ? 1.12 : 1 }] },
+              ]}
             >
-              <Text style={[styles.label, isSelected && styles.selectedLabel]}>{label}</Text>
+              {isDragged && <View style={styles.draggedBackground} />}
+              <Text
+                style={[
+                  styles.label,
+                  isSelected && styles.selectedLabel,
+                  isDragged && styles.draggedLabel,
+                ]}
+              >
+                {label}
+              </Text>
             </Pressable>
           );
         })}
@@ -74,7 +107,7 @@ export function CityTabs({ cities, selectedCity, onSelect }: Props) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.line },
-  tabs: { paddingHorizontal: spacing.lg, gap: spacing.xl },
+  tabs: { paddingHorizontal: spacing.lg, gap: TAB_GAP },
   tab: {
     minHeight: MIN_TOUCH_SIZE,
     justifyContent: 'center',
@@ -82,8 +115,21 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   selectedTab: { borderBottomColor: colors.text },
+  draggedTab: { zIndex: 1, borderBottomColor: 'transparent' },
+  fadedTab: { opacity: 0.4 },
+  /** Yazının dışına taşar; sekmenin genişliği değişmediği için diğer şehirler oynamaz. */
+  draggedBackground: {
+    position: 'absolute',
+    top: spacing.sm,
+    bottom: spacing.xs,
+    left: -spacing.md,
+    right: -spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.night,
+  },
   label: { fontFamily: fonts.medium, fontSize: fontSize.body, color: colors.textMuted },
   selectedLabel: { color: colors.text },
+  draggedLabel: { color: colors.onNight },
   edit: {
     width: MIN_TOUCH_SIZE + spacing.sm,
     alignItems: 'center',
