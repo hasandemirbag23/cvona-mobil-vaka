@@ -14,13 +14,13 @@
 
 ### 2. Her hatayı yeniden denemiyorum
 
-**Karar:** Yalnızca 5xx hatalarını, en fazla iki kez yeniden deniyorum. 4xx cevaplarında ve bağlantı yokken denemiyorum (`src/api/queryClient.ts`).
+**Karar:** Yalnızca 5xx hatalarını, en fazla iki kez yeniden deniyorum. 4xx cevaplarında ve bağlantı yokken denemiyorum (`src/api/queryClient.ts`). Tek istisna şehir listesi: yüklenemezse gelene kadar 5 saniyede bir yeniden istiyorum (`src/hooks/useCities.ts`).
 
-**Neden:** Örnek API yaklaşık her 10 istekten birinde rastgele 500 dönüyor ve ikinci deneme çoğu zaman düzeliyor. 410 ise kesin bir cevap: ilan kaldırılmış, tekrar sormak bunu değiştirmez. Bağlantı yoksa kullanıcı bunu beklemeden öğrenmeli.
+**Neden:** Örnek API yaklaşık her 10 istekten birinde rastgele 500 dönüyor ve ikinci deneme çoğu zaman düzeliyor. 410 ise kesin bir cevap: ilan kaldırılmış, tekrar sormak bunu değiştirmez. Bağlantı yoksa kullanıcı bunu beklemeden öğrenmeli. Şehirler ise ana ekranda ayrı bir hata mesajı göstermiyor; yeniden istenmeseydi bağlantı gelip ilanlar yüklense bile şehir filtresi eksik kalırdı.
 
 **Alternatif:** Hiç yeniden denemeyip her hatada "Tekrar dene" göstermek.
 
-**Bedeli:** Sunucu gerçekten bozuksa hata mesajı üç istek bittikten sonra çıkıyor.
+**Bedeli:** Sunucu gerçekten bozuksa hata mesajı üç istek bittikten sonra çıkıyor. Bağlantı yokken de şehirler için arka planda istek gitmeye devam ediyor.
 
 ### 3. Yeni arama yazılınca eski sonuçları gizliyorum
 
