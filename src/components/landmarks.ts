@@ -59,15 +59,20 @@ export const landmarks: Record<string, Landmark> = {
     ],
   },
   Ankara: {
-    name: 'Atakule',
+    name: 'Anıtkabir',
     sky: { top: '#14264A', bottom: '#4C7DB0' },
     shapes: [
-      { path: 'M250 230l5-118h14l5 118z', fill: plaster },
-      { path: 'M262 230V112h7l5 118z', fill: plasterShade },
-      { path: 'M214 92h96l-20 24h-56z', fill: plaster },
-      { path: 'M262 92h48l-20 24h-28z', fill: plasterShade },
-      { path: 'M224 86q38-30 76 0zM260 42h4v30h-4z', fill: lead },
-      { path: 'M218 86h88v7h-88zM236 102h52v5h-52z', fill: light },
+      // İki yandaki alçak duvar ve öne doğru genişleyen merdiven.
+      { path: 'M96 230v-42h264v42z', fill: stoneShade },
+      { path: 'M142 186h205l27 44h-259z', fill: plaster },
+      { path: 'M139 191h211v2h-211zM136 196h217v2h-217zM133 201h223v2h-223z', fill: plasterShade },
+      { path: 'M142 186V96h205v90z', fill: stone },
+      { path: 'M139 97v-7h211v7z', fill: plaster },
+      { path: 'M142 97h205v3h-205z', fill: stoneShade },
+      // Kenarlarda ve ortada karanlık açıklıklar, aralarında altın yazılı duvarlar.
+      { path: windows([152, 214, 262, 324], [116], 13, 70) + 'M235 116h19v70h-19z', fill: night },
+      { path: windows([173, 193, 283, 303], [116], 13, 70), fill: stoneShade },
+      { path: windows([175, 195, 285, 305], [138, 143, 148, 153, 158, 163, 168, 173], 9, 2), fill: light },
     ],
   },
   İzmir: {
