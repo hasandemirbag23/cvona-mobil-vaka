@@ -27,18 +27,22 @@ export function JobsHeader({ cities, city, onSelectCity, countLabel, isCollapsed
   const height = top + (isCollapsed ? COLLAPSED_HEIGHT : EXPANDED_HEIGHT);
 
   return (
-    <View style={{ height, paddingTop: top }}>
-      {!isCollapsed && (
-        <View style={styles.scene}>
-          {/* Şehir listesi değişince baştan kurulur; eski kaydırma konumu yanlış şehri seçmesin. */}
-          <CityPager
-            key={cities.join()}
-            options={[null, ...cities]}
-            selectedCity={city}
-            onSelect={onSelectCity}
-          />
-        </View>
-      )}
+    <View style={[styles.header, { height, paddingTop: top }]}>
+      {/* Başlık küçülünce sahne silinmez, gizlenir; yeniden çizmek kaydırmayı takıltır. */}
+      <View
+        pointerEvents={isCollapsed ? 'none' : 'auto'}
+        accessibilityElementsHidden={isCollapsed}
+        importantForAccessibility={isCollapsed ? 'no-hide-descendants' : 'auto'}
+        style={[styles.scene, { height: top + EXPANDED_HEIGHT }, isCollapsed && styles.hiddenScene]}
+      >
+        {/* Şehir listesi değişince baştan kurulur; eski kaydırma konumu yanlış şehri seçmesin. */}
+        <CityPager
+          key={cities.join()}
+          options={[null, ...cities]}
+          selectedCity={city}
+          onSelect={onSelectCity}
+        />
+      </View>
       {/* Dokunmalar yazılardan geçer; sahne yazıların üstünden de kaydırılabilir. */}
       <View pointerEvents="none" style={[styles.titles, isCollapsed && styles.collapsedTitles]}>
         <Text
@@ -67,7 +71,9 @@ export function JobsHeader({ cities, city, onSelectCity, countLabel, isCollapsed
 }
 
 const styles = StyleSheet.create({
-  scene: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
+  header: { overflow: 'hidden' },
+  scene: { position: 'absolute', top: 0, left: 0, right: 0 },
+  hiddenScene: { opacity: 0 },
   titles: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   collapsedTitles: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { fontFamily: fonts.bold, fontSize: fontSize.heading, color: colors.onNight },

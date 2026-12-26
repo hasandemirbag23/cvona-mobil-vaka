@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
@@ -65,7 +65,8 @@ const windowsPath = nearBuildings.map(toWindowsPath).join('');
 
 type Props = { city: string | null };
 
-export function CityScene({ city }: Props) {
+/** Aramada her harfte ekran yenilenir; şehir aynıysa çizim yeniden işlenmez. */
+export const CityScene = memo(function CityScene({ city }: Props) {
   const sky = (city && landmarks[city]?.sky) || sceneColors.sky;
 
   // Yan yana duran sahneler aynı kimliği kullanırsa web'de hepsi ilk gökyüzünü alır.
@@ -89,7 +90,7 @@ export function CityScene({ city }: Props) {
       <View style={styles.ground} />
     </View>
   );
-}
+});
 
 /** Şehir değişince yapı ufuktan yükselir; değişim böylece gözden kaçmaz. */
 function RisingLandmark({ city }: { city: string }) {
