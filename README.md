@@ -50,6 +50,7 @@ npm start
 
 - **Gerçek telefon:** Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Terminalde çıkan QR kodu iPhone'da kamerayla, Android'de Expo Go ile okut.
 - **iOS simülatörü:** `npm start` çalışırken `i` tuşuna bas.
+- **Android emülatörü:** `npm start` çalışırken `a` tuşuna bas. İlanlar yüklenmezse uygulamayı `EXPO_PUBLIC_API_URL=http://10.0.2.2:3000 npm start` ile başlat.
 
 API adresini yazmak gerekmiyor; uygulama, Expo'nun çalıştığı bilgisayarın adresini kendisi buluyor. API başka bir adreste veya portta çalışıyorsa adresi elle verebilirsin:
 
@@ -80,7 +81,7 @@ npm run typecheck    # TypeScript kontrolü
 npm run lint         # ESLint
 ```
 
-Testler favorileri, aramayı, filtreleri, şehir sıralamasını ve bağlantı yokken ilan detayını kapsıyor. Örneğin geç gelen eski bir aramanın yeni sonucun yerine geçmediği test ediliyor.
+Testler ilan listesini, favorileri, aramayı, filtreleri, şehir sıralamasını ve bağlantı yokken ilan detayını kapsıyor. Örneğin geç gelen eski bir aramanın yeni sonucun yerine geçmediği test ediliyor.
 
 ## Denediğim ortam
 
