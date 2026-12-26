@@ -10,7 +10,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { JobCard } from '@/components/JobCard';
-import { OfflineNote } from '@/components/OfflineNote';
+import { SavedInfoNote } from '@/components/SavedInfoNote';
 import { StatusView } from '@/components/StatusView';
 import { useFavoritesCheck } from '@/hooks/useFavoritesCheck';
 import { useFavorites, type Favorite } from '@/store/favorites';
@@ -45,7 +45,7 @@ export default function FavoritesScreen() {
           Favoriler
         </Text>
       </View>
-      {isOffline && <OfflineNote />}
+      {isOffline && <SavedInfoNote isOffline />}
       <FlatList
         data={favorites}
         renderItem={renderFavorite}

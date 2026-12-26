@@ -161,7 +161,7 @@ Bu davranışı kodladım; ayrıntısı "Ek özellikler" bölümünde.
 
 ### Favori ilan detayının bağlantı yokken açılması
 
-**Karar:** Listeden bir ilan favorilere eklenince detayını da indirip favori kaydına yazıyorum (`src/components/FavoriteButton.tsx`, `src/hooks/useJob.ts`). Bağlantı yokken detay ekranı bu kaydı, üstünde bir notla gösteriyor. İlanın kaldırıldığı daha önce öğrenildiyse kayıt yerine "Bu ilan yayından kaldırıldı" mesajı çıkıyor (`src/app/job/[id].tsx`).
+**Karar:** Listeden bir ilan favorilere eklenince detayını da indirip favori kaydına yazıyorum (`src/components/FavoriteButton.tsx`, `src/hooks/useJob.ts`). Detay ekranı favorilerde bu kaydı hemen gösteriyor, sunucudan cevap gelince güncelliyor. Bağlantı yoksa veya sunucu hata verirse kayıt, üstünde bir notla ekranda kalıyor. İlanın kaldırıldığı daha önce öğrenildiyse kayıt yerine "Bu ilan yayından kaldırıldı" mesajı çıkıyor (`src/app/job/[id].tsx`).
 
 **Neden ekledim:** Favoriler bağlantı yokken listeleniyordu ama birine dokununca hata çıkıyordu. Kullanıcı ilanı tam da sonra okumak için kaydediyor.
 
@@ -169,7 +169,7 @@ Bu davranışı kodladım; ayrıntısı "Ek özellikler" bölümünde.
 
 **Alternatif:** Detayı yalnızca kullanıcı ilanı açınca saklamak. O zaman listeden eklenen favoriler bağlantı yokken açılmazdı.
 
-**Bedeli:** Listeden her favori ekleme fazladan bir istek gönderiyor. Bu istek başarısız olursa detay, Favoriler ekranı bağlantı varken açılana kadar eksik kalıyor.
+**Bedeli:** Listeden her favori ekleme fazladan bir istek gönderiyor. Bu istek başarısız olursa detay, Favoriler ekranı bağlantı varken açılana kadar eksik kalıyor. İlan yeni kaldırıldıysa eski bilgiler, sunucunun cevabı gelene kadar kısa süre görünüyor.
 
 ### Şehir sahnesi
 

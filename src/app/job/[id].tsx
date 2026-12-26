@@ -1,4 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { ActivityIndicator, StyleSheet } from 'react-native';
 
 import { ConnectionError, isJobClosedError } from '@/api/errors';
@@ -6,7 +7,7 @@ import { hasDetails } from '@/api/types';
 import { ErrorView } from '@/components/ErrorView';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { JobDetail } from '@/components/JobDetail';
-import { OfflineNote } from '@/components/OfflineNote';
+import { SavedInfoNote } from '@/components/SavedInfoNote';
 import { StatusView } from '@/components/StatusView';
 import { useJob } from '@/hooks/useJob';
 import { useFavorites } from '@/store/favorites';
@@ -17,13 +18,13 @@ export default function JobDetailScreen() {
   const router = useRouter();
   const { data, error, refetch } = useJob(Number(id));
   const favorite = useFavorites((state) => state.favorites[Number(id)]);
-  const isOffline = error instanceof ConnectionError;
-  const savedJob = isOffline && favorite && hasDetails(favorite.job) ? favorite.job : undefined;
-  const job = data ?? savedJob;
+  // Kayıt ekran açılırken okunur; ilan burada favorilerden çıkarılınca ekran boşalmaz.
+  const [savedJob] = useState(favorite?.job);
+  // Cevap gelene kadar veya istek başarısız olunca telefondaki kayıt gösterilir.
+  const job = data ?? (savedJob && hasDetails(savedJob) ? savedJob : undefined);
 
-  // İlan daha önce açılmış olsa bile kapandıysa eski bilgiler gösterilmez. Bağlantı yoksa
-  // favoriye yazılmış son bilgiye bakılır.
-  if (isJobClosedError(error) || (isOffline && favorite?.isClosed)) {
+  // İlan daha önce açılmış olsa bile kapandıysa eski bilgiler gösterilmez.
+  if (isJobClosedError(error) || favorite?.isClosed) {
     return (
       <StatusView
         icon="event-busy"
@@ -37,7 +38,7 @@ export default function JobDetailScreen() {
     return (
       <>
         <Stack.Screen options={{ headerRight: () => <FavoriteButton job={job} outlineColor={colors.onNight} /> }} />
-        {isOffline && <OfflineNote />}
+        {error && <SavedInfoNote isOffline={error instanceof ConnectionError} />}
         <JobDetail job={job} />
       </>
     );

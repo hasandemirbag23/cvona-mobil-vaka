@@ -3,10 +3,13 @@ import { StyleSheet, Text } from 'react-native';
 import { colors } from '@/theme/colors';
 import { fonts, fontSize, spacing } from '@/theme/layout';
 
-export function OfflineNote() {
+type Props = { isOffline: boolean };
+
+/** Ekrandaki bilgilerin sunucudan değil, telefondaki kayıttan geldiğini söyler. */
+export function SavedInfoNote({ isOffline }: Props) {
   return (
     <Text accessibilityLiveRegion="polite" style={styles.note}>
-      Bağlantı yok, kayıtlı bilgiler gösteriliyor
+      {isOffline ? 'Bağlantı yok' : 'İlan güncellenemedi'}, kayıtlı bilgiler gösteriliyor
     </Text>
   );
 }
