@@ -179,6 +179,6 @@ Bu davranışı kodladım; ayrıntısı "Ek özellikler" bölümünde.
 
 **Kazandırdığı:** Uygulamaya kendine ait bir görünüm veriyor. Resim dosyası olmadığı için her ekran boyutunda net duruyor.
 
-**Alternatif:** Düz bir başlık veya hazır şehir fotoğrafları.
+**Alternatif:** Düz bir başlık veya hazır şehir fotoğrafları. Şehir seçimi için de açılır liste kullanılabilirdi. 8 şehir olduğu için şerit yetti, seçim de tek dokunuşla yapılıyor. Şehir sayısı çok artarsa aramalı bir liste gerekir.
 
 **Bedeli:** Üstte yer kaplıyor; bu yüzden liste kaydırılınca ve arama yapılırken küçülüyor. API'ye yeni bir şehir eklenirse ona özel yapı çıkmıyor, yalnızca genel şehir görünüyor; her yeni şehir için elle çizim gerekiyor. Uygulama tek bir temayla geliyor, telefonun koyu tema ayarını izlemiyor.
