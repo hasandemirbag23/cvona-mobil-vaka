@@ -6,7 +6,9 @@ Verdiğim kararların nedenleri [KARARLAR.md](KARARLAR.md) dosyasında.
 
 ## Ekran kaydı
 
-[Uygulamanın ekran kaydını izle](docs/ekran-kaydi.mp4) (1 dk 46 sn). Son bölüm, API kapalıyken uygulamanın nasıl davrandığını gösteriyor.
+https://github.com/user-attachments/assets/df135069-eb7f-4bb1-a76a-5b7a7e8aad4c
+
+Kayıt 1 dk 46 sn. Son bölüm, API kapalıyken uygulamanın nasıl davrandığını gösteriyor. Video açılmazsa [buradan indirilebilir](docs/ekran-kaydi.mp4?raw=true).
 
 ## Özellikler
 
