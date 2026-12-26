@@ -30,7 +30,7 @@ Ek olarak:
 Gerekenler:
 
 - Node.js 22.13 veya daha yeni bir LTS sürümü
-- Telefonda [Expo Go](https://expo.dev/go) ya da bilgisayarda iOS simülatörü
+- Telefonda [Expo Go](https://expo.dev/go) ya da bilgisayarda iOS simülatörü veya Android emülatörü
 
 ```bash
 git clone https://github.com/hasandemirbag23/cvona-mobil-vaka.git
