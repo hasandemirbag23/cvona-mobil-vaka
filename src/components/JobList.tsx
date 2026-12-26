@@ -23,6 +23,9 @@ import { NoJobsView } from './NoJobsView';
 const renderJob: ListRenderItem<JobSummary> = ({ item }) => <JobCard job={item} />;
 const getJobKey = (job: JobSummary) => String(job.id);
 
+/** Sona bu kadar ekran kala sıradaki sayfa istenir; API'nin gecikmesi daha az hissedilir. */
+const LOAD_AHEAD_SCREENS = 3;
+
 type Props = {
   query: ReturnType<typeof useJobs>;
   filters: JobFilters;
@@ -60,7 +63,7 @@ export function JobList({ query, filters, onClearFilters, onScroll }: Props) {
       onScroll={onScroll}
       scrollEventThrottle={32}
       onEndReached={loadNextPage}
-      onEndReachedThreshold={1}
+      onEndReachedThreshold={LOAD_AHEAD_SCREENS}
       refreshControl={
         <RefreshControl
           refreshing={isRefreshing}
