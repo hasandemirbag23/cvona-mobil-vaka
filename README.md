@@ -4,6 +4,10 @@
 
 Verdiğim kararların nedenleri [KARARLAR.md](KARARLAR.md) dosyasında.
 
+## Ekran kaydı
+
+[Uygulamanın ekran kaydını izle](docs/ekran-kaydi.mp4) (1 dk 46 sn). Son bölüm, API kapalıyken uygulamanın nasıl davrandığını gösteriyor.
+
 ## Özellikler
 
 - Aşağı kaydırdıkça yüklenen, çekince yenilenen ilan listesi
@@ -92,6 +96,7 @@ Uygulamayı kendi iPhone'umda, Expo Go ile denedim. Android'de denemedim.
 | Klasör | İçinde ne var? |
 | --- | --- |
 | `api` | Verilen örnek API, değiştirilmedi |
+| `docs` | Ekran kaydı |
 | `src/app` | Ekranlar |
 | `src/components` | Ekranların parçaları |
 | `src/hooks` | API sorguları ve ekran davranışları |
