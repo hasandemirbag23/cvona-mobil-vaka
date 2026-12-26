@@ -1,18 +1,23 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { ConnectionError } from '@/api/errors';
 import { colors } from '@/theme/colors';
 import { fonts, fontSize, spacing } from '@/theme/layout';
 
 import { Button } from './Button';
 
-type Props = { isLoading: boolean; hasError: boolean; onRetry: () => void };
+type Props = { isLoading: boolean; error: Error | null; onRetry: () => void };
 
-export function JobListFooter({ isLoading, hasError, onRetry }: Props) {
+export function JobListFooter({ isLoading, error, onRetry }: Props) {
   if (isLoading) return <ActivityIndicator color={colors.text} style={styles.footer} />;
-  if (!hasError) return null;
+  if (!error) return null;
   return (
     <View style={styles.footer}>
-      <Text style={styles.message}>Devamı yüklenemedi.</Text>
+      <Text style={styles.message}>
+        {error instanceof ConnectionError
+          ? 'Bağlantı yok, devamı yüklenemedi.'
+          : 'Devamı yüklenemedi.'}
+      </Text>
       <Button label="Tekrar dene" onPress={onRetry} />
     </View>
   );

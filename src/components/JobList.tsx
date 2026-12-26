@@ -9,6 +9,7 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 
+import { ConnectionError } from '@/api/errors';
 import type { JobFilters, JobSummary } from '@/api/types';
 import type { useJobs } from '@/hooks/useJobs';
 import { colors } from '@/theme/colors';
@@ -75,7 +76,12 @@ export function JobList({ query, filters, onClearFilters, onScroll }: Props) {
       }
       ListHeaderComponent={
         query.isRefetchError ? (
-          <Text style={styles.refreshError}>Liste yenilenemedi. Tekrar denemek için aşağı çek.</Text>
+          <Text style={styles.refreshError}>
+            {query.error instanceof ConnectionError
+              ? 'Bağlantı yok, liste yenilenemedi.'
+              : 'Liste yenilenemedi.'}{' '}
+            Tekrar denemek için aşağı çek.
+          </Text>
         ) : undefined
       }
       ListEmptyComponent={
@@ -84,7 +90,7 @@ export function JobList({ query, filters, onClearFilters, onScroll }: Props) {
       ListFooterComponent={
         <JobListFooter
           isLoading={query.isFetchingNextPage}
-          hasError={query.isFetchNextPageError}
+          error={query.isFetchNextPageError ? query.error : null}
           onRetry={() => query.fetchNextPage()}
         />
       }
